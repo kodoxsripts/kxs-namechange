@@ -1,0 +1,411 @@
+@import url("https://fonts.googleapis.com/css2?family=Crimson+Pro:ital,wght@0,400;0,600;0,700;1,400&family=Inter:wght@400;500;600;700&display=swap");
+
+/* ── Reset ── */
+*, *::before, *::after {
+    margin: 0; padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Inter', -apple-system, sans-serif;
+    background: transparent;
+    overflow: hidden;
+    user-select: none;
+    -webkit-font-smoothing: antialiased;
+}
+
+.hidden { display: none !important; }
+
+/* ── Overlay ── */
+#app {
+    position: fixed; inset: 0;
+    display: flex; align-items: center; justify-content: center;
+    z-index: 9999;
+}
+
+.overlay {
+    position: absolute; inset: 0;
+    background: rgba(0,0,0,0.72);
+}
+
+/* ── Document container (paper) ── */
+.container {
+    position: relative;
+    width: 480px;
+    background: #f7f3ea;
+    /* subtle paper texture via gradient */
+    background-image:
+        linear-gradient(rgba(255,255,255,0.25) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,0.10) 1px, transparent 1px);
+    background-size: 30px 30px, 30px 30px;
+    border: 1px solid #a89870;
+    box-shadow:
+        0 2px 0   #c5ad87,
+        0 4px 0   #b89e78,
+        0 20px 60px rgba(0,0,0,0.55),
+        inset 0 0 40px rgba(180,160,110,0.08);
+    animation: slideIn 0.22s ease;
+}
+
+@keyframes slideIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ── Inner decorative border frame ── */
+.doc-frame {
+    margin: 10px;
+    border: 1.5px solid #2c2518;
+    outline: 1px solid rgba(44,37,24,0.20);
+    outline-offset: -5px;
+    padding: 20px 22px 18px;
+}
+
+/* ── Header ── */
+.doc-header {
+    display: flex;
+    align-items: flex-start;
+    gap: 16px;
+    margin-bottom: 14px;
+    padding-bottom: 14px;
+}
+
+.doc-seal {
+    flex-shrink: 0;
+    opacity: 0.85;
+}
+
+.doc-title-block {
+    flex: 1;
+    text-align: center;
+}
+
+.doc-authority {
+    font-family: 'Crimson Pro', Georgia, serif;
+    font-size: 11px;
+    font-style: italic;
+    color: #5a4e38;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    margin-bottom: 4px;
+}
+
+.doc-title {
+    font-family: 'Crimson Pro', Georgia, serif;
+    font-size: 16px;
+    font-weight: 700;
+    color: #1c1a14;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    line-height: 1.2;
+    margin-bottom: 4px;
+}
+
+.doc-subtitle {
+    font-size: 9px;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: #8a7a5a;
+}
+
+.close-btn {
+    flex-shrink: 0;
+    width: 24px; height: 24px;
+    display: flex; align-items: center; justify-content: center;
+    background: transparent;
+    border: 1px solid #c0ad8a;
+    border-radius: 1px;
+    color: #8a7a5a;
+    cursor: pointer;
+    transition: all 0.1s;
+    margin-top: 2px;
+}
+.close-btn:hover {
+    background: rgba(180,40,20,0.08);
+    border-color: #a05050;
+    color: #b04040;
+}
+
+/* ── Ornamental rule ── */
+.doc-rule-ornament {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 14px;
+}
+.doc-rule-ornament.small { margin-bottom: 10px; margin-top: 14px; }
+
+.rule-line {
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(to right, transparent, #2c2518 20%, #2c2518 80%, transparent);
+}
+.doc-rule-ornament.small .rule-line {
+    background: linear-gradient(to right, transparent, #a89870 20%, #a89870 80%, transparent);
+}
+
+.rule-diamond {
+    width: 6px; height: 6px;
+    background: #2c2518;
+    transform: rotate(45deg);
+    flex-shrink: 0;
+}
+.doc-rule-ornament.small .rule-diamond { background: #a89870; }
+
+/* ── Sections ── */
+.doc-section {
+    margin-bottom: 14px;
+}
+
+.doc-section-heading {
+    font-family: 'Crimson Pro', Georgia, serif;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.10em;
+    text-transform: uppercase;
+    color: #2c2518;
+    margin-bottom: 7px;
+    padding-bottom: 3px;
+    border-bottom: 1px solid rgba(44,37,24,0.15);
+}
+
+.doc-body-text {
+    font-family: 'Crimson Pro', Georgia, serif;
+    font-size: 13px;
+    font-style: italic;
+    color: #4a4030;
+    line-height: 1.55;
+    margin-bottom: 10px;
+}
+
+/* ── Current identity display ── */
+.identity-block {
+    display: flex;
+    align-items: flex-end;
+    gap: 16px;
+    padding: 8px 0 6px;
+}
+
+.identity-field { flex: 1; }
+
+.field-label {
+    font-size: 8.5px;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: #8a7a5a;
+    margin-bottom: 4px;
+}
+
+.field-value {
+    font-family: 'Crimson Pro', Georgia, serif;
+    font-size: 22px;
+    font-weight: 700;
+    color: #1c1a14;
+    border-bottom: 1.5px solid #2c2518;
+    padding-bottom: 3px;
+    min-width: 80px;
+}
+
+.identity-sep {
+    font-family: 'Crimson Pro', Georgia, serif;
+    font-size: 18px;
+    color: #8a7a5a;
+    padding-bottom: 8px;
+    flex-shrink: 0;
+}
+
+.doc-thin-rule {
+    height: 1px;
+    background: rgba(44,37,24,0.15);
+    margin: 14px 0;
+}
+
+/* ── Form inputs — document blank lines ── */
+.input-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 18px;
+    margin-top: 10px;
+}
+
+.input-group { position: relative; padding-bottom: 20px; }
+
+.input-group label {
+    display: block;
+    font-size: 8.5px;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: #8a7a5a;
+    margin-bottom: 6px;
+}
+
+.input-group input {
+    width: 100%;
+    height: 38px;
+    background: transparent;
+    border: none;
+    border-bottom: 1.5px solid #2c2518;
+    border-radius: 0;
+    padding: 0 4px;
+    font-family: 'Crimson Pro', Georgia, serif;
+    font-size: 18px;
+    color: #1c1a14;
+    outline: none;
+    transition: border-color 0.1s;
+}
+
+.input-group input::placeholder {
+    color: #c0ad8a;
+    font-style: italic;
+    font-size: 14px;
+}
+
+.input-group input:focus {
+    border-bottom-color: #1c1a14;
+    border-bottom-width: 2px;
+}
+
+.char-count {
+    position: absolute;
+    right: 4px;
+    bottom: 4px;
+    font-size: 9px;
+    color: #b0a080;
+}
+
+/* ── Preview ── */
+.preview {
+    background: rgba(44,37,24,0.05);
+    border: 1px solid rgba(44,37,24,0.18);
+    border-radius: 1px;
+    padding: 10px 14px;
+    margin-bottom: 12px;
+}
+
+.preview-label {
+    font-size: 8.5px;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: #8a7a5a;
+    margin-bottom: 6px;
+}
+
+.preview-content {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-family: 'Crimson Pro', Georgia, serif;
+    font-size: 15px;
+}
+
+.old-name { color: #8a7a5a; font-style: italic; }
+.arrow    { color: #8a7a5a; flex-shrink: 0; }
+.new-name { color: #1c1a14; font-weight: 700; }
+
+/* ── Messages ── */
+.error-msg,
+.success-msg {
+    border-radius: 1px;
+    padding: 9px 13px;
+    margin-bottom: 12px;
+    font-size: 12px;
+    font-family: 'Crimson Pro', Georgia, serif;
+    font-style: italic;
+}
+
+.error-msg {
+    background: rgba(180,40,20,0.07);
+    border: 1px solid rgba(180,40,20,0.28);
+    color: #8a2020;
+    animation: shake 0.3s ease;
+}
+
+.success-msg {
+    background: rgba(30,100,50,0.07);
+    border: 1px solid rgba(30,100,50,0.28);
+    color: #1e6432;
+}
+
+@keyframes shake {
+    0%, 100% { transform: translateX(0); }
+    25%       { transform: translateX(-4px); }
+    75%       { transform: translateX(4px); }
+}
+
+/* ── Submit — official stamp style ── */
+.submit-btn {
+    width: 100%;
+    height: 44px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    background: #1c1a14;
+    border: 1.5px solid #1c1a14;
+    border-radius: 1px;
+    color: #f7f3ea;
+    font-family: 'Inter', sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: all 0.1s;
+    margin-bottom: 4px;
+}
+
+.submit-btn:hover:not(:disabled) {
+    background: #2c2518;
+    border-color: #2c2518;
+}
+
+.submit-btn:active:not(:disabled) {
+    background: #0a0908;
+}
+
+.submit-btn:disabled {
+    background: transparent;
+    border-color: #c0ad8a;
+    color: #c0ad8a;
+    cursor: not-allowed;
+}
+
+.submit-btn.loading { pointer-events: none; }
+.submit-btn.loading span { opacity: 0.6; }
+
+/* ── Document footer ── */
+.doc-footer { margin-top: 4px; }
+
+.footer-text {
+    font-family: 'Crimson Pro', Georgia, serif;
+    font-size: 10.5px;
+    font-style: italic;
+    color: #8a7a5a;
+    text-align: center;
+    line-height: 1.5;
+    margin-bottom: 8px;
+}
+
+.footer-stamp {
+    text-align: center;
+    font-size: 7.5px;
+    font-weight: 700;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: #a89870;
+}
+
+/* ── Scrollbar ── */
+::-webkit-scrollbar       { width: 3px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: #c0ad8a; border-radius: 1px; }
+
+*:focus-visible,
+button:focus-visible {
+    outline: 1px solid #8a7a5a;
+    outline-offset: 2px;
+}

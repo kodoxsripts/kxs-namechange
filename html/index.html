@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Name Change Document</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Crimson+Pro:ital,wght@0,400;0,600;0,700;1,400&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div id="app" class="hidden">
+        <div class="overlay"></div>
+        <div class="container">
+
+            <!-- Decorative inner border frame -->
+            <div class="doc-frame">
+
+                <!-- Header -->
+                <div class="doc-header">
+                    <div class="doc-seal">
+                        <svg width="56" height="56" viewBox="0 0 56 56" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <circle cx="28" cy="28" r="26.5" stroke="#1c1a14" stroke-width="1.2"/>
+                            <circle cx="28" cy="28" r="22"   stroke="#1c1a14" stroke-width="0.5"/>
+                            <circle cx="28" cy="28" r="4"    fill="#1c1a14"/>
+                            <line x1="28" y1="6"  x2="28" y2="10" stroke="#1c1a14" stroke-width="1.2"/>
+                            <line x1="28" y1="46" x2="28" y2="50" stroke="#1c1a14" stroke-width="1.2"/>
+                            <line x1="6"  y1="28" x2="10" y2="28" stroke="#1c1a14" stroke-width="1.2"/>
+                            <line x1="46" y1="28" x2="50" y2="28" stroke="#1c1a14" stroke-width="1.2"/>
+                            <line x1="12.7" y1="12.7" x2="15.5" y2="15.5" stroke="#1c1a14" stroke-width="1"/>
+                            <line x1="40.5" y1="40.5" x2="43.3" y2="43.3" stroke="#1c1a14" stroke-width="1"/>
+                            <line x1="43.3" y1="12.7" x2="40.5" y2="15.5" stroke="#1c1a14" stroke-width="1"/>
+                            <line x1="15.5" y1="40.5" x2="12.7" y2="43.3" stroke="#1c1a14" stroke-width="1"/>
+                            <text x="28" y="32" text-anchor="middle" font-family="serif" font-size="12" font-weight="700" fill="#1c1a14">LS</text>
+                        </svg>
+                    </div>
+                    <div class="doc-title-block">
+                        <div class="doc-authority">City of Los Santos</div>
+                        <div class="doc-title">PETITION FOR LEGAL NAME CHANGE</div>
+                        <div class="doc-subtitle">Official Records Office — Municipal Document</div>
+                    </div>
+                    <button class="close-btn" id="closeBtn" aria-label="Close">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round">
+                            <line x1="18" y1="6" x2="6" y2="18"/>
+                            <line x1="6" y1="6" x2="18" y2="18"/>
+                        </svg>
+                    </button>
+                </div>
+
+                <!-- Ornamental rule -->
+                <div class="doc-rule-ornament">
+                    <div class="rule-line"></div>
+                    <div class="rule-diamond"></div>
+                    <div class="rule-line"></div>
+                </div>
+
+                <!-- Current identity -->
+                <div class="doc-section">
+                    <div class="doc-section-heading">I. Declaration of Current Identity</div>
+                    <p class="doc-body-text">
+                        The undersigned party, appearing before the City Records Office,
+                        hereby declares that they are presently known under the following name:
+                    </p>
+                    <div class="identity-block">
+                        <div class="identity-field">
+                            <div class="field-label">First Name</div>
+                            <div class="field-value" id="currentFirstName">John</div>
+                        </div>
+                        <div class="identity-sep">&amp;</div>
+                        <div class="identity-field">
+                            <div class="field-label">Last Name</div>
+                            <div class="field-value" id="currentLastName">Doe</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="doc-thin-rule"></div>
+
+                <!-- New name form -->
+                <div class="doc-section">
+                    <div class="doc-section-heading">II. Petition for New Identity</div>
+                    <p class="doc-body-text">
+                        The petitioner hereafter requests that their legal name be permanently
+                        amended in all City records to reflect the following:
+                    </p>
+                    <div class="input-row">
+                        <div class="input-group">
+                            <label for="newFirstName">First Name</label>
+                            <input type="text" id="newFirstName" placeholder="Enter first name" maxlength="20" autocomplete="off" spellcheck="false">
+                            <div class="char-count"><span id="firstCount">0</span>/<span id="firstMax">20</span></div>
+                        </div>
+                        <div class="input-group">
+                            <label for="newLastName">Last Name</label>
+                            <input type="text" id="newLastName" placeholder="Enter last name" maxlength="20" autocomplete="off" spellcheck="false">
+                            <div class="char-count"><span id="lastCount">0</span>/<span id="lastMax">20</span></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Preview -->
+                <div id="preview" class="preview hidden">
+                    <div class="preview-label">Name Change Preview</div>
+                    <div class="preview-content">
+                        <span class="old-name" id="previewOld">John Doe</span>
+                        <svg class="arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <line x1="5" y1="12" x2="19" y2="12"/>
+                            <polyline points="12 5 19 12 12 19"/>
+                        </svg>
+                        <span class="new-name" id="previewNew">New Name</span>
+                    </div>
+                </div>
+
+                <!-- Messages -->
+                <div id="errorMsg"   class="error-msg hidden"></div>
+                <div id="successMsg" class="success-msg hidden"></div>
+
+                <!-- Submit -->
+                <button class="submit-btn" id="submitBtn" disabled>
+                    <span>Submit Petition</span>
+                </button>
+
+                <!-- Footer -->
+                <div class="doc-footer">
+                    <div class="doc-rule-ornament small">
+                        <div class="rule-line"></div>
+                        <div class="rule-diamond"></div>
+                        <div class="rule-line"></div>
+                    </div>
+                    <p class="footer-text">
+                        By submitting this petition I affirm, under penalty of law, that all information
+                        provided is truthful and accurate. Names are subject to profanity screening.
+                    </p>
+                    <div class="footer-stamp">CITY OF LOS SANTOS · MUNICIPAL RECORDS · OFFICIAL USE ONLY</div>
+                </div>
+
+            </div><!-- /doc-frame -->
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
